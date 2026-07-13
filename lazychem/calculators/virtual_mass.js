@@ -1,8 +1,14 @@
+//@ts-check
+
 import { 
   addGlobalEventListener, 
   resizeWidth, 
   moveIndex 
 } from "../../scripts/components/allComponents.js";
+
+/** @type {any} */
+//@ts-ignore
+const Sortable = window.Sortable;
 
 
 
@@ -15,7 +21,7 @@ const impurityListDefault = {
 };
 
 const impurityList = JSON.parse(
-    localStorage.getItem("impurityList")
+    /** @type {string} */ (localStorage.getItem("impurityList"))
   ) || [impurityListDefault];
 
 function saveImpurityList() {
@@ -88,7 +94,13 @@ function renderImpurityList() {
     });
   });
 
-  document.querySelector("#impurities-container").innerHTML = impurityListHTML;
+  const impuritiesContainer = document.querySelector("#impurities-container");
+
+  if (!(impuritiesContainer instanceof Element)) {
+    throw new Error("impuritiesContainer not found");
+  };
+  
+  impuritiesContainer.innerHTML = impurityListHTML;
   
   renderCheckboxes();
   renderInputLabels();
@@ -98,6 +110,10 @@ function renderImpurityList() {
 
 function renderCheckboxes() {
   document.querySelectorAll(".impurity-checkbox").forEach(checkbox => {
+    if (!(checkbox instanceof HTMLInputElement)) {
+      throw new Error("No checkboxes");
+    };
+      
     checkbox.addEventListener("change", () => {
       const id = Number(checkbox.dataset.impurityCheckbox);
       impurityList[id].check = checkbox.checked;
@@ -107,11 +123,17 @@ function renderCheckboxes() {
 };
 
 function renderInputLabels() {
-  const container = document.querySelector(".body-container");
+  const container = /** @type {HTMLElement} */ (
+    document.querySelector(".body-container")
+  );
   
   const inputSizers = document.querySelectorAll(".input-sizer");
   inputSizers.forEach(inputSizer => {
-    const input = inputSizer.querySelector(".input-resizable");
+
+    const input = /** @type {HTMLElement} */ (
+      inputSizer.querySelector(".input-resizable")
+    );
+
     const measure = inputSizer.querySelector(".measure");
     const maxWidth = container.clientWidth - (input.offsetLeft - container.offsetLeft + 50);
     resizeWidth(input, measure, maxWidth);
@@ -124,8 +146,12 @@ function renderInputLabels() {
 
 function deleteImpurity() {
   const deleteButtons = document.querySelectorAll(".delete-button");
-  // console.log(deleteButtons);
   deleteButtons.forEach(button => {
+
+    if (!(button instanceof HTMLElement)) {
+      throw new Error("No delete buttons");
+    };
+    
     button.addEventListener("click", () => {
       const index = button.dataset.deleteButton;
       impurityList.splice(index, 1);
@@ -150,9 +176,13 @@ addGlobalEventListener("click", "#add-impurity-button", () => {
 
 
 function calculateVirtualMass() {
+  //@ts-ignore
   let totalMass = Number(document.getElementById("total-mass").value);
+  //@ts-ignore
   const productIntegral = Number(document.getElementById("product-integral").value);
+  //@ts-ignore
   const productH = Number(document.getElementById("product-H").value);
+  //@ts-ignore
   const productMW = Number(document.getElementById("product-MW").value);
 
   if (!(totalMass && productIntegral && productH && productMW)) {
@@ -161,6 +191,7 @@ function calculateVirtualMass() {
   };
   const productFraction = productIntegral/productH;
 
+  //@ts-ignore
   const unit = document.getElementById("total-mass-select").value;
   if (unit === "g") {
     totalMass *= 1000;
@@ -169,7 +200,7 @@ function calculateVirtualMass() {
 
   let purityAcc = 0;
   let impurityAcc = 0;
-  let ratio = productIntegral;
+  let ratio = String(productIntegral);
   
   impurityList.forEach((impurityObject, i) => {
     if (!impurityObject.check) return;
@@ -198,7 +229,7 @@ function calculateVirtualMass() {
     / (productFraction * productMW 
     + impurityAcc));
   
-  const productMoles = (productMass / productMW).toPrecision(3);
+  const productMoles = Number((productMass / productMW).toPrecision(3));
 
   let massFactor = 1;
   if (unit === "g") {
@@ -207,6 +238,7 @@ function calculateVirtualMass() {
   const printedMass = (productMass / massFactor).toPrecision(3);
   let virtualMassResultHTML = `${printedMass} ${unit}, ${productMoles} mmol`;
 
+  //@ts-ignore
   const expectedMoles = Number(document.getElementById("expected-moles").value);
   let productYield;
   if (expectedMoles) {
@@ -302,19 +334,39 @@ function calculateVirtualMass() {
     <p>= <strong>${virtualMassResultHTML}</strong></p>
   `;
 
-  document.querySelector(".js-extra-field__virtual-mass").innerHTML = virtualMassHTML;
+  
+  const extraField = document.querySelector(".js-extra-field__virtual-mass")
+  if (!(extraField instanceof Element)) {
+    throw new Error("No extra field");
+  };
+  extraField.innerHTML = virtualMassHTML;
+  
 
-  document.getElementById("virtual-mass__copy").textContent = `
+  const virtualMassCopy = document.getElementById("virtual-mass__copy")
+  if (!(virtualMassCopy instanceof Element)) {
+    throw new Error("No virtualMassCopy");
+  };
+  virtualMassCopy.textContent = `
     product (${virtualMassResultHTML}), ${purity}% purity (integrals: ${ratio}).
   `.trim();
 
   const copyButton = document.querySelector(".virtual-mass__copy-text");
+  if (!(copyButton instanceof HTMLButtonElement)) {
+    throw new Error("No copyButton");
+  };
+  const copyButtonData = String(copyButton.dataset.copy);
+
   copyButton.addEventListener("click", () => {
-    const targetElement = document.querySelector(copyButton.dataset.copy);
+    const targetElement = document.querySelector(copyButtonData);
+    if (!(targetElement instanceof HTMLTextAreaElement)) {
+      throw new Error("No targetElement");
+    };
     targetElement.select(); // not really necessary
     targetElement.setSelectionRange(0, 9999); // for mobile
-    navigator.clipboard.writeText(targetElement.textContent);
+    navigator.clipboard.writeText(targetElement.value);
+
     const tooltip = document.querySelector(".js-tooltiptext-virtual-mass");
+    if (!(tooltip instanceof Element)) return;
     tooltip.textContent = "Copied!";
   });
 };
@@ -327,7 +379,6 @@ addGlobalEventListener("keydown", "#virtual-mass input", e => {
     calculateVirtualMass();
   };
 });
-
 
 
 
