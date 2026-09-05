@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TicTacToe">
+  <meta name="author" content="Molybdenum42">
+  <title>tictactoe</title>
+  <link rel="shortcut icon" href="data:image/x-icon" type="image/x-icon">
+
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/index.css">
+  <link rel="stylesheet" href="./tictactoe.css">
+
+  <script type="module" src="/scripts/components/allComponents.js" defer></script>
+</head>
+<body>
+  <nav class="primary-navigation" aria-label="primary-navigation"></nav>  
+  
+  <div class="site body-container">
+    <header>
+      <h1>Tic-Tac-Toe</h1>
+    </header>
+
+    <main>
+      <div class="board" id="board">
+        <div class="cell x" data-cell=""></div>
+        <div class="cell circle" data-cell=""></div>
+        <div class="cell" data-cell=""></div>
+        <div class="cell" data-cell=""></div>
+        <div class="cell" data-cell=""></div>
+        <div class="cell" data-cell=""></div>
+        <div class="cell" data-cell=""></div>
+        <div class="cell" data-cell=""></div>
+        <div class="cell" data-cell=""></div>
+      </div>
+    </main>
+  </div>
+
+  <div class="message-winning" id="modal--message_winning">
+    <div data-message-winning-text></div>
+    <button id="restart-button">Restart</button>
+  </div>
+
+  <footer></footer>
+</body>
+</html>

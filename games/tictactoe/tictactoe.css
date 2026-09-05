@@ -1,0 +1,86 @@
+:root {
+  --cell-size: 5rem;
+  --mark-size: calc(var(--cell-size) * .9)
+}
+
+.board {
+  width: max(5rem, 100%);
+  height: max(5rem, 100%);
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  /* justify-items: center;
+  align-items: center; */
+  grid-template-columns: repeat(3, auto);
+}
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border: 1px solid var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* is this even necessary? */
+  /* position: relative; */
+  cursor: pointer;
+}
+
+.cell:first-child,
+.cell:nth-child(2),
+.cell:nth-child(3) {
+  border-top: none;
+}
+
+.cell:nth-child(3n + 1) {
+  border-left: none;
+}
+
+.cell:nth-child(3n + 3) {
+  border-right: none;
+}
+
+.cell:nth-child(7),
+.cell:nth-child(8),
+.cell:last-child {
+  border-bottom: none;
+}
+
+.cell.x,
+.cell.circle {
+  cursor: not-allowed;
+}
+
+.cell.x::before,
+.cell.x::after {
+  content: ""; /* only then content shows up */
+  position: absolute; /* x would be longer at bottom, since before and after are positioned next to each other */
+  background-color: var(--text);
+  width: calc(var(--mark-size) * .15);
+  height: var(--mark-size);
+}
+
+.cell.x::before {
+  transform: rotate(45deg);
+}
+.cell.x::after {
+  transform: rotate(-45deg);
+}
+
+.cell.circle::before,
+.cell.circle::after {
+  content: "";
+  position: absolute;
+  background-color: var(--text);
+  border-radius: 50%;
+}
+
+.cell.circle::before {
+  width: var(--mark-size);
+  height: var(--mark-size);
+}
+.cell.circle::after {
+  width: calc(var(--mark-size) * .7);
+  height: calc(var(--mark-size) * .7);
+  background-color: var(--bg-dark);
+}
