@@ -19,6 +19,12 @@ export function addGlobalEventListener(type, selector, callback, parent = docume
   });
 };
 
+/**
+ * The size of the input field you type in increases/decreases with its content until a maximum is reached. Still with minor bugs.
+ * @param {HTMLElement} input - Input with text
+ * @param {Element | null} measure - Size of the input text.
+ * @param {number} maxWidth - Maximum width of the input field.
+ */
 export function resizeWidth(input, measure, maxWidth) {
   const style = getComputedStyle(input);
   measure.style.font = style.font;

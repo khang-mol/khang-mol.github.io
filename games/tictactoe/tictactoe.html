@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="./tictactoe.css">
 
   <script type="module" src="/scripts/components/allComponents.js" defer></script>
+  <script type="module" src="./tictactoe.js"></script>
 </head>
 <body>
   <nav class="primary-navigation" aria-label="primary-navigation"></nav>  
@@ -23,7 +24,7 @@
     </header>
 
     <main>
-      <div class="board" id="board">
+      <div class="board circle" id="board">
         <div class="cell x" data-cell=""></div>
         <div class="cell circle" data-cell=""></div>
         <div class="cell" data-cell=""></div>
@@ -37,10 +38,11 @@
     </main>
   </div>
 
-  <div class="message-winning" id="modal--message_winning">
-    <div data-message-winning-text></div>
+  <button id="temp-modal-button">modal</button>
+  <dialog class="message-winning" id="modal--message_winning">
+    <div data-message-winning-text>You won!</div>
     <button id="restart-button">Restart</button>
-  </div>
+  </dialog>
 
   <footer></footer>
 </body>

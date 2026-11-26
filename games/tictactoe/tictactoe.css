@@ -52,7 +52,9 @@
 }
 
 .cell.x::before,
-.cell.x::after {
+.cell.x::after,
+.board.x .cell:not(.x):not(.circle):hover::before,
+.board.x .cell:not(.x):not(.circle):hover::after {
   content: ""; /* only then content shows up */
   position: absolute; /* x would be longer at bottom, since before and after are positioned next to each other */
   background-color: var(--text);
@@ -60,27 +62,40 @@
   height: var(--mark-size);
 }
 
-.cell.x::before {
+.board.x .cell:not(.x):not(.circle):hover::before,
+.board.x .cell:not(.x):not(.circle):hover::after,
+.board.circle .cell:not(.x):not(.circle):hover::before {
+  opacity: 0.2;
+}
+
+.cell.x::before,
+.board.x .cell:hover::before {
   transform: rotate(45deg);
 }
-.cell.x::after {
+.cell.x::after,
+.board.x .cell:hover::after {
   transform: rotate(-45deg);
 }
 
 .cell.circle::before,
-.cell.circle::after {
+.board.circle .cell:not(.x):not(.circle):hover::before,
+.cell.circle::after,
+.board.circle .cell:not(.x):not(.circle):hover::after {
   content: "";
   position: absolute;
   background-color: var(--text);
   border-radius: 50%;
 }
 
-.cell.circle::before {
-  width: var(--mark-size);
-  height: var(--mark-size);
+.cell.circle::before,
+.board.circle .cell:not(.x):not(.circle):hover::before {
+  width: calc(var(--mark-size) * .9);
+  height: calc(var(--mark-size) * .9);
 }
-.cell.circle::after {
-  width: calc(var(--mark-size) * .7);
-  height: calc(var(--mark-size) * .7);
+.cell.circle::after,
+.board.circle .cell:not(.x):not(.circle):hover::after {
+  width: calc(var(--mark-size) * .6);
+  height: calc(var(--mark-size) * .6);
   background-color: var(--bg-dark);
 }
+
