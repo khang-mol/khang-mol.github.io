@@ -99,3 +99,15 @@
   background-color: var(--bg-dark);
 }
 
+.message-winning
+{
+  /* modal should not pop up immediately */
+  /* display: none; */
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.message-winning > div {
+  color: var(--text);
+}
