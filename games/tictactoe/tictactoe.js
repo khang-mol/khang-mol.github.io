@@ -1,4 +1,41 @@
-import { addGlobalEventListener } from "../../scripts/components/allComponents.js";
+import { addGlobalEventListener, cleanHTML } from "../../scripts/components/allComponents.js";
+
+// const sanitizer = trustedTypes.createPolicy
+
+// window.trustedTypes.createPolicy("default", {
+//   createHTML(value) {
+//     console.log("Please refactor this code.");
+//     return sanitize(value);
+//   },
+// });
+
+const defaultScore = {
+  playerX: {
+    label: "X",
+    quantity: 0,
+  },
+  playerCircle: {
+    label: "O",
+    quantity: 0,
+  },
+  draw: {
+    label: "Draw",
+    quantity: 0,
+  },
+};
+
+
+let scoreList;
+
+(function loadTTTscoreListTwoPlayer() {
+  scoreList = JSON.parse(localStorage.getItem('TTTscoreListTwoPlayer')) || defaultScore;
+})();
+
+function saveTTTscoreListTwoPlayer() {
+  localStorage.setItem('TTTscoreListTwoPlayer', JSON.stringify(scoreList));
+};
+
+// barebones game mostly by Kyle from "Web Dev Simplified"
 
 const CIRCLE_CLASS = "circle";
 const X_CLASS = "x";
@@ -70,12 +107,20 @@ const messageWinningText = document.getElementById("message-winning-text");
 
 function endGame(draw) {
   if (draw) {
+    scoreList.draw.quantity++;
     messageWinningText.innerText = "Draw";
-    popup.showModal();
+  } else if (circleTurn) {
+    scoreList.playerCircle.quantity++;
+    messageWinningText.innerText = "O won";
   } else {
-    messageWinningText.innerText = `${circleTurn ? "O" : "X"} won`;
-    popup.showModal();
+    scoreList.playerX.quantity++;
+    messageWinningText.innerText = "X won";
   };
+
+  renderScore();
+  saveTTTscoreListTwoPlayer();
+  popup.showModal();
+  return;
 };
 
 function swapTurns() {
@@ -84,6 +129,10 @@ function swapTurns() {
 
 const board = document.getElementById("board");
 
+/**
+ * When hovering over the TicTacToe board, the current player gets a preview of the current symbol at each field.
+ * @returns {void}
+ */
 function setBoardHoverClass() {
   board.classList.remove(CIRCLE_CLASS);
   board.classList.remove(X_CLASS);
@@ -96,6 +145,31 @@ function setBoardHoverClass() {
   return;
 };
 
+
+const score = document.getElementById("score");
+
+/**
+ * Renders the score one the page for each outcome: X wins, O wins, draw.
+ */
+function renderScore() {
+  let scoreHTML = '';
+
+  Object.entries(scoreList).forEach(scoreArray => {
+    const { label, quantity } = scoreArray[1];
+    const html = `
+      <div>${label}: ${quantity}</div>
+    `;
+    scoreHTML += html;
+  });
+
+  score.innerHTML = cleanHTML(scoreHTML);
+};
+
+addGlobalEventListener("click", ".js-button-reset-score", () => {
+  scoreList = defaultScore;
+  renderScore();
+  saveTTTscoreListTwoPlayer();
+});
 
 
 const popup = document.getElementById("modal--message_winning");
@@ -112,3 +186,6 @@ addGlobalEventListener("click", "#restart-button", () => {
 
 
 startGame();
+renderScore();
+
+// console.log(DOMPurify.sanitize('<img src="x" onerror="alert(\'XSS\')"><b>Hello World</b>'));

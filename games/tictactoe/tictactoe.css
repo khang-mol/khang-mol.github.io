@@ -4,8 +4,10 @@
 }
 
 .board {
-  width: max(5rem, 100%);
-  height: max(5rem, 100%);
+  /* for some reason, the board gets bigger with each div below the board if I set width and height */
+  /* width: max(5rem, 100%);
+  height: max(5rem, 100%); */
+  /* aspect-ratio: 1/1; */
   display: grid;
   justify-content: center;
   align-content: center;

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="require-trusted-types-for 'script'" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="TicTacToe">
   <meta name="author" content="Molybdenum42">
+
   <title>tictactoe</title>
   <link rel="shortcut icon" href="data:image/x-icon" type="image/x-icon">
 
@@ -12,8 +14,9 @@
   <link rel="stylesheet" href="/styles/index.css">
   <link rel="stylesheet" href="./tictactoe.css">
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.5.2/purify.min.js" defer></script>
   <script type="module" src="/scripts/components/allComponents.js" defer></script>
-  <script type="module" src="./tictactoe.js"></script>
+  <script type="module" src="./tictactoe.js" defer></script>
 </head>
 <body>
   <nav class="primary-navigation" aria-label="primary-navigation"></nav>  
@@ -35,12 +38,20 @@
         <div class="cell" data-cell=""></div>
         <div class="cell" data-cell=""></div>
       </div>
+
+      <div>
+        <div id="score"></div>
+
+        <button id="button-reset-score" class="js-button-reset-score">
+          Reset score
+        </button>
+      </div>
     </main>
   </div>
 
-  <button id="temp-modal-button">modal</button>
+  <!-- <button id="temp-modal-button">modal</button> -->
   <dialog class="message-winning" id="modal--message_winning">
-    <div id="message-winning-text" class="data-message-winning-text">You won!</div>
+    <div id="message-winning-text" class="data-message-winning-text"></div>
     <button id="restart-button">Restart</button>
   </dialog>
 
